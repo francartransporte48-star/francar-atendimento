@@ -1,0 +1,8 @@
+{
+  "name": "francar-transportes",
+  "version": "2.0.0",
+  "description": "Sistema de cotação, agendamento e gestão de corridas - FRANCAR Transportes",
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}

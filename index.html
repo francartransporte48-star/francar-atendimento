@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRANCAR TRANSPORTES — Patos de Minas</title>
+  <style>
+    :root {
+      --navy: #0f2544;
+      --navy-dark: #09172b;
+      --gold: #f5b800;
+      --gold-hover: #dca500;
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --text: #162235;
+      --muted: #5a687d;
+      --border: #d7e0ec;
+      --success: #15803d;
+      --danger: #b91c1c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.45; }
+    header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+    header h1 { font-size: 1.5rem; letter-spacing: 0.5px; }
+    header p { font-size: 0.9rem; color: #dbe5f4; margin-top: 4px; }
+    .top-actions {
+      max-width: 680px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .container { max-width: 680px; margin: 14px auto 40px; padding: 0 14px; }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 22px rgba(15, 37, 68, 0.08);
+      border: 1px solid var(--border);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 10px 6px;
+      border: 1.5px solid var(--border);
+      background: #f8fafd;
+      color: var(--navy);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .field { margin-bottom: 14px; position: relative; }
+    label { display: block; font-size: 0.86rem; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      color: var(--text);
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-gps {
+      white-space: nowrap;
+      padding: 12px 12px;
+      background: #eef4fc;
+      color: var(--navy);
+      border: 1.5px solid #bfd3ee;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .autocomplete-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      z-index: 50;
+      background: #fff;
+      border: 1.5px solid var(--navy);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      max-height: 210px;
+      overflow-y: auto;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+    }
+    .autocomplete-item {
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      border-bottom: 1px solid #edf2f7;
+      cursor: pointer;
+    }
+    .autocomplete-item:hover { background: #f0f6ff; }
+    .trip-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .radio-pill {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      background: #f8fafd;
+      color: var(--navy);
+    }
+    .radio-pill.active {
+      border-color: var(--navy);
+      background: #e8f0fe;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .btn-primary:hover { background: var(--gold-hover); }
+    .btn-whatsapp {
+      width: 100%;
+      padding: 14px;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .quote-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #f0f6ff;
+      border: 1.5px solid #bfd3ee;
+    }
+    .quote-price {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin: 4px 0;
+    }
+    .quote-meta { font-size: 0.86rem; color: var(--muted); }
+    .hidden { display: none !important; }
+    .status-msg { margin-top: 8px; font-size: 0.85rem; color: var(--navy); font-weight: 600; }
+    .ride-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      background: #fafcff;
+      font-size: 0.88rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .badge.done { background: #dcfce7; color: #166534; }
+    .cash-box {
+      background: linear-gradient(135deg, #0f2544, #1b3b6f);
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 5px solid var(--gold);
+    }
+    .cash-box-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #dbe5f4;
+      font-weight: 700;
+    }
+    .cash-box-value {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+    .cash-box-count {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+    }
+    .btn-sm.gold { background: var(--gold); color: var(--navy-dark); border-color: var(--gold); }
+    .btn-sm.green { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .btn-sm.navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-sm.red { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .passenger-notice.rejected {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+    .ride-actions-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .passenger-notice {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1.5px solid #86efac;
+      color: #14532d;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .final-receipt-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f0f6ff;
+      border: 1px solid #bfd3ee;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FRANCAR TRANSPORTES</h1>
+    <p>Transporte Executivo, Encomendas e Viagens • Patos de Minas</p>
+  </header>
+
+  <div class="top-actions">
+    <button type="button" id="toggle-driver-btn" class="btn-outline">Menu do Motorista</button>
+  </div>
+
+  <main class="container">
+    <!-- VISÃO DO PASSAGEIRO -->
+    <section id="passenger-view" class="card">
+      <div id="passenger-arrived-banner" class="passenger-notice hidden"></div>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-modality="Corrida">Corrida</button>
+        <button type="button" class="tab-btn" data-modality="Agendar">Agendar</button>
+        <button type="button" class="tab-btn" data-modality="Encomendas">Encomendas</button>
+        <button type="button" class="tab-btn" data-modality="Viagens">Viagens</button>
+      </div>
+
+      <form id="ride-form" autocomplete="off">
+        <div class="field">
+          <label for="passenger-name">Seu Nome</label>
+          <input type="text" id="passenger-name" placeholder="Digite seu nome completo" required />
+        </div>
+
+        <div class="field">
+          <label for="passenger-phone">Seu WhatsApp / Telefone</label>
+          <input type="tel" id="passenger-phone" placeholder="(34) 99999-9999" required />
+        </div>
+
+        <div class="field hidden" id="recipient-field">
+          <label for="recipient-name">Nome de quem vai receber</label>
+          <input type="text" id="recipient-name" placeholder="Digite o nome de quem vai receber a encomenda" />
+        </div>
+
+        <div class="field hidden" id="schedule-field">
+          <label for="scheduled-for">Data e Horário do Agendamento</label>
+          <input type="datetime-local" id="scheduled-for" />
+        </div>
+
+        <div class="field hidden" id="trip-type-field">
+          <label>Tipo de Viagem</label>
+          <div class="trip-options">
+            <div class="radio-pill active" data-trip="somente_ida">Viagem somente ida</div>
+            <div class="radio-pill" data-trip="ida_volta">Viagem ida e volta</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="origin-input">Origem (Rua, número e bairro)</label>
+          <div class="input-row">
+            <input type="text" id="origin-input" placeholder="Ex: Rua Major Gote, 808, Caiçaras" required />
+            <button type="button" id="gps-btn" class="btn-gps">Usar GPS</button>
+          </div>
+          <div id="origin-suggestions" class="autocomplete-list hidden"></div>
+        </div>
+
+        <div class="field">
+          <label for="stop-input">Parada adicional (opcional)</label>
+          <input type="text" id="stop-input" placeholder="Digite rua, número e bairro da parada (se houver)" />
+          <div id="stop-suggestions" class="autocomplete-list hidden"></div>
+        </div>
+
+        <div class="field">
+          <label for="destination-input">Destino (Rua, número e bairro ou cidade)</label>
+          <input type="text" id="destination-input" placeholder="Ex: Av. Getúlio Vargas, Centro" required />
+          <div id="destination-suggestions" class="autocomplete-list hidden"></div>
+        </div>
+
+        <div class="field">
+          <label for="notes-input">Observações (opcional)</label>
+          <input type="text" id="notes-input" placeholder="Ex: Ponto de referência, troco, bagagem..." />
+        </div>
+
+        <button type="submit" class="btn-primary">Calcular Cotação</button>
+        <div id="calc-status" class="status-msg hidden"></div>
+      </form>
+
+      <div id="quote-box" class="quote-box hidden">
+        <div class="quote-meta" id="quote-summary"></div>
+        <div class="quote-price" id="quote-price">R$ 0,00</div>
+        <div class="quote-meta" id="quote-details"></div>
+        <button type="button" id="send-whatsapp-btn" class="btn-whatsapp">Solicitar pelo WhatsApp</button>
+      </div>
+    </section>
+
+    <!-- VISÃO DO MOTORISTA -->
+    <section id="driver-view" class="card hidden">
+      <button type="button" id="back-home-btn" class="btn-outline" style="margin-bottom: 14px;">&larr; Voltar à página inicial</button>
+      <h2 style="color: var(--navy); margin-bottom: 4px;">Menu do Motorista</h2>
+      <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 16px;">Área privada de Carlos Eduardo. Entre com seu CPF e senha para acessar.</p>
+
+      <div id="driver-login-box">
+        <div class="field">
+          <label for="driver-cpf">CPF</label>
+          <input type="text" id="driver-cpf" placeholder="Digite seu CPF" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="driver-password">Senha</label>
+          <input type="password" id="driver-password" placeholder="Digite sua senha" autocomplete="new-password" />
+        </div>
+        <button type="button" id="driver-login-btn" class="btn-primary">Entrar</button>
+        <div id="driver-login-msg" class="status-msg hidden" style="color: var(--danger);"></div>
+      </div>
+
+      <div id="driver-panel-box" class="hidden">
+        <div id="driver-cash-box" class="cash-box">
+          <div>
+            <div class="cash-box-label">Caixa do Motorista (Entradas)</div>
+            <div class="cash-box-value" id="cash-total-value">R$ 0,00</div>
+          </div>
+          <div class="cash-box-count" id="cash-paid-count">0 concluídas e pagas</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px;">
+          <div>
+            <strong>Solicitações Registradas</strong>
+            <div id="sync-status-text" style="font-size:0.75rem; color:var(--muted);">Aguardando sincronização...</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="driver-refresh-btn" class="btn-outline">Atualizar</button>
+            <button type="button" id="driver-logout-btn" class="btn-outline">Sair</button>
+          </div>
+        </div>
+        <div id="rides-list">Carregando corridas...</div>
+      </div>
+
+      <p style="text-align:center; font-size:0.84rem; color:var(--muted); margin-top:18px;">Motorista: Carlos Eduardo</p>
+    </section>
+  </main>
+
+  <script>
+    const DRIVER_WHATSAPP = '5534999194402';
+    const state = {
+      modality: 'Corrida',
+      tripType: 'somente_ida',
+      coords: { origin: null, stop: null, destination: null },
+      lastQuote: null,
+      driverToken: null
+    };
+
+    const passengerView = document.getElementById('passenger-view');
+    const driverView = document.getElementById('driver-view');
+    const toggleDriverBtn = document.getElementById('toggle-driver-btn');
+    const backHomeBtn = document.getElementById('back-home-btn');
+
+    toggleDriverBtn.addEventListener('click', () => {
+      passengerView.classList.add('hidden');
+      toggleDriverBtn.classList.add('hidden');
+      driverView.classList.remove('hidden');
+      if (state.driverToken) {
+        loadDriverRides(true);
+      }
+    });
+
+    backHomeBtn.addEventListener('click', () => {
+      driverView.classList.add('hidden');
+      passengerView.classList.remove('hidden');
+      toggleDriverBtn.classList.remove('hidden');
+    });
+
+    // Modalidades (Corrida, Agendar, Encomendas, Viagens)
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const recipientField = document.getElementById('recipient-field');
+    const scheduleField = document.getElementById('schedule-field');
+    const tripTypeField = document.getElementById('trip-type-field');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.modality = btn.dataset.modality;
+
+        recipientField.classList.toggle('hidden', state.modality !== 'Encomendas');
+        scheduleField.classList.toggle('hidden', state.modality !== 'Agendar');
+        tripTypeField.classList.toggle('hidden', state.modality !== 'Viagens');
+        document.getElementById('quote-box').classList.add('hidden');
+      });
+    });
+
+    // Tipo de Viagem (somente ida / ida e volta)
+    document.querySelectorAll('.radio-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.radio-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        state.tripType = pill.dataset.trip;
+      });
+    });
+
+    // Autocomplete rápido e confiável de ruas, bairros, lojas e locais em Patos de Minas (Photon + Nominatim)
+    function formatPhotonFeature(feat) {
+      const p = feat.properties || {};
+      const name = p.name || '';
+      const street = p.street || (p.osm_value === 'residential' || p.osm_key === 'highway' ? p.name : '') || '';
+      const house = p.housenumber ? `, ${p.housenumber}` : '';
+      const district = p.district || p.suburb || p.locality || '';
+      const city = p.city || p.town || p.municipality || 'Patos de Minas';
+
+      const mainStreet = street ? `${street}${house}` : '';
+      const parts = [];
+      if (name && name.toLowerCase() !== street.toLowerCase()) {
+        parts.push(name);
+      }
+      if (mainStreet) {
+        parts.push(mainStreet);
+      }
+      if (district && district.toLowerCase() !== mainStreet.toLowerCase()) {
+        parts.push(district);
+      }
+      if (city) {
+        parts.push(city);
+      }
+      return parts.join(' - ') || name || city;
+    }
+
+    function formatNominatimItem(item) {
+      const addr = item.address || {};
+      const placeName = item.name || addr.amenity || addr.shop || addr.hospital || addr.clinic || addr.pharmacy || addr.supermarket || addr.building || addr.tourism || '';
+      const road = addr.road || addr.pedestrian || addr.residential || addr.suburb || (item.display_name ? item.display_name.split(',')[0] : '');
+      const house = addr.house_number ? `, ${addr.house_number}` : '';
+      const suburb = addr.suburb || addr.neighbourhood || '';
+      const city = addr.city || addr.town || addr.municipality || '';
+      const streetPart = [road + house, suburb].filter(Boolean).join(' - ');
+      if (placeName && !streetPart.toLowerCase().includes(placeName.toLowerCase())) {
+        return [placeName, streetPart, city].filter(Boolean).join(' - ');
+      }
+      return [streetPart, city].filter(Boolean).join(' - ') || item.display_name;
+    }
+
+    async function searchPlacesSuggestions(q, limit = 8) {
+      const cleanQ = q.trim();
+      const hasCity = /patos de minas|minas gerais|\bmg\b/i.test(cleanQ);
+      const queryWithCity = hasCity ? cleanQ : `${cleanQ}, Patos de Minas`;
+
+      // 1. Photon (Komoot/OSM) - otimizado para autocomplete em tempo real sem bloqueio de CORS/rate-limit, com viés para Patos de Minas (-18.5789, -46.5181)
+      try {
+        const photonUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(queryWithCity)}&lat=-18.5789&lon=-46.5181&limit=${limit}`;
+        const res = await fetch(photonUrl);
+        if (res.ok) {
+          const data = await res.json();
+          const features = Array.isArray(data.features) ? data.features : [];
+          const seen = new Set();
+          const results = [];
+          for (const f of features) {
+            const coords = f.geometry && Array.isArray(f.geometry.coordinates) ? f.geometry.coordinates : null;
+            if (!coords) continue;
+            const label = formatPhotonFeature(f);
+            const key = label.toLowerCase();
+            if (!seen.has(key)) {
+              seen.add(key);
+              results.push({
+                label,
+                lat: parseFloat(coords[1]),
+                lon: parseFloat(coords[0])
+              });
+            }
+          }
+          if (results.length > 0) return results;
+        }
+      } catch (_) {}
+
+      // 2. Fallback Nominatim caso Photon não retorne nada
+      try {
+        const viewbox = '-46.75,-18.75,-46.30,-18.40';
+        const nomUrl = `https://nominatim.openstreetmap.org/search?format=json&namedetails=1&addressdetails=1&limit=${limit}&countrycodes=br&viewbox=${viewbox}&bounded=0&q=${encodeURIComponent(hasCity ? cleanQ : `${cleanQ}, Patos de Minas, MG`)}`;
+        const res = await fetch(nomUrl);
+        if (res.ok) {
+          const items = await res.json();
+          if (Array.isArray(items)) {
+            return items.map(item => ({
+              label: formatNominatimItem(item),
+              lat: parseFloat(item.lat),
+              lon: parseFloat(item.lon)
+            }));
+          }
+        }
+      } catch (_) {}
+
+      return [];
+    }
+
+    function setupAutocomplete(inputId, listId, coordKey) {
+      const input = document.getElementById(inputId);
+      const list = document.getElementById(listId);
+      let timer = null;
+      let reqSeq = 0;
+
+      input.addEventListener('input', () => {
+        state.coords[coordKey] = null;
+        const q = input.value.trim();
+        clearTimeout(timer);
+        if (q.length < 2) {
+          list.classList.add('hidden');
+          return;
+        }
+        const currentSeq = ++reqSeq;
+        timer = setTimeout(async () => {
+          try {
+            const items = await searchPlacesSuggestions(q, 8);
+            if (currentSeq !== reqSeq) return;
+            list.innerHTML = '';
+            if (!items.length) {
+              list.classList.add('hidden');
+              return;
+            }
+            items.forEach(item => {
+              const div = document.createElement('div');
+              div.className = 'autocomplete-item';
+              div.textContent = item.label;
+              const selectItem = (e) => {
+                e.preventDefault();
+                input.value = item.label;
+                state.coords[coordKey] = { lat: item.lat, lon: item.lon };
+                list.classList.add('hidden');
+              };
+              div.addEventListener('mousedown', selectItem);
+              div.addEventListener('click', selectItem);
+              list.appendChild(div);
+            });
+            list.classList.remove('hidden');
+          } catch (_) {
+            list.classList.add('hidden');
+          }
+        }, 220);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!input.contains(e.target) && !list.contains(e.target)) {
+          list.classList.add('hidden');
+        }
+      });
+    }
+
+    setupAutocomplete('origin-input', 'origin-suggestions', 'origin');
+    setupAutocomplete('stop-input', 'stop-suggestions', 'stop');
+    setupAutocomplete('destination-input', 'destination-suggestions', 'destination');
+
+    // GPS de Alta Precisão com identificação de loja/estabelecimento e fallback de precisão
+    document.getElementById('gps-btn').addEventListener('click', () => {
+      const status = document.getElementById('calc-status');
+      const originInput = document.getElementById('origin-input');
+
+      if (!navigator.geolocation) {
+        status.textContent = 'GPS não suportado neste navegador.';
+        status.classList.remove('hidden');
+        return;
+      }
+      status.textContent = 'Obtendo localização de alta precisão...';
+      status.classList.remove('hidden');
+
+      async function applyPosition(pos) {
+        const { latitude, longitude } = pos.coords;
+        state.coords.origin = { lat: latitude, lon: longitude };
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&namedetails=1&lat=${latitude}&lon=${longitude}&zoom=18&addressdetails=1`, {
+            headers: { 'Accept-Language': 'pt-BR' }
+          });
+          const data = await res.json();
+          const addr = data.address || {};
+          const placeName = data.name || addr.amenity || addr.shop || addr.hospital || addr.clinic || addr.pharmacy || addr.supermarket || addr.building || '';
+          const road = addr.road || addr.pedestrian || '';
+          const num = addr.house_number ? `, ${addr.house_number}` : '';
+          const suburb = addr.suburb || addr.neighbourhood || '';
+          const formatted = [placeName, road + num, suburb].filter(Boolean).join(', ') || data.display_name;
+          originInput.value = formatted;
+          status.classList.add('hidden');
+        } catch (_) {
+          originInput.value = `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
+          status.classList.add('hidden');
+        }
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        applyPosition,
+        () => {
+          navigator.geolocation.getCurrentPosition(
+            applyPosition,
+            () => {
+              status.textContent = 'Não foi possível capturar o GPS. Verifique a permissão de localização.';
+            },
+            { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+          );
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+      );
+    });
+
+    async function geocodeAddress(text) {
+      const coordMatch = text.trim().match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+      if (coordMatch) {
+        return { lat: parseFloat(coordMatch[1]), lon: parseFloat(coordMatch[2]) };
+      }
+      const data = await searchPlacesSuggestions(text, 1);
+      if (!Array.isArray(data) || !data.length) throw new Error(`Endereço não encontrado: ${text}`);
+      return { lat: data[0].lat, lon: data[0].lon };
+    }
+
+    async function getRouteMetrics(points) {
+      const coordsStr = points.map(p => `${p.lon},${p.lat}`).join(';');
+      const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${coordsStr}?overview=false`);
+      const data = await res.json();
+      if (data.code !== 'Ok' || !data.routes || !data.routes.length) {
+        throw new Error('Não foi possível calcular a rota.');
+      }
+      return {
+        distanceKm: data.routes[0].distance / 1000,
+        durationMin: Math.ceil(data.routes[0].duration / 60)
+      };
+    }
+
+    // Cálculo de tarifa (Base R$ 8,00 + R$ 2,00/km + R$ 3,00 apenas em Encomendas + R$ 1,50 por parada; Viagens +25% ida ou +60% ida e volta)
+    function calculateFare(distanceKm, durationMin, modality, tripType, hasStop) {
+      const baseFare = 8.00;
+      const perKm = 2.00;
+      const priorityFee = modality === 'Encomendas' ? 3.00 : 0;
+      const stopFee = hasStop ? 1.50 : 0;
+
+      let subtotal = baseFare + (distanceKm * perKm) + priorityFee + stopFee;
+
+      if (modality === 'Viagens') {
+        if (tripType === 'ida_volta') {
+          subtotal = subtotal * 1.60;
+        } else {
+          subtotal = subtotal * 1.25;
+        }
+      }
+      return Number(subtotal.toFixed(2));
+    }
+
+    document.getElementById('ride-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('calc-status');
+      const quoteBox = document.getElementById('quote-box');
+      status.textContent = 'Calculando rota e valor...';
+      status.classList.remove('hidden');
+      quoteBox.classList.add('hidden');
+
+      try {
+        const passengerName = document.getElementById('passenger-name').value.trim();
+        const passengerPhone = document.getElementById('passenger-phone').value.trim();
+        const recipientName = document.getElementById('recipient-name').value.trim();
+        const scheduledFor = document.getElementById('scheduled-for').value;
+        const originText = document.getElementById('origin-input').value.trim();
+        const stopText = document.getElementById('stop-input').value.trim();
+        const destText = document.getElementById('destination-input').value.trim();
+        const notesText = document.getElementById('notes-input').value.trim();
+
+        const originCoord = state.coords.origin || await geocodeAddress(originText);
+        const destCoord = state.coords.destination || await geocodeAddress(destText);
+        const points = [originCoord];
+        if (stopText) {
+          const stopCoord = state.coords.stop || await geocodeAddress(stopText);
+          points.push(stopCoord);
+        }
+        points.push(destCoord);
+
+        const metrics = await getRouteMetrics(points);
+        const finalPrice = calculateFare(metrics.distanceKm, metrics.durationMin, state.modality, state.tripType, Boolean(stopText));
+
+        state.lastQuote = {
+          passengerName,
+          passengerPhone,
+          recipientName,
+          modality: state.modality,
+          tripType: state.tripType,
+          originText,
+          stopText,
+          destText,
+          scheduledFor,
+          notesText,
+          distanceKm: Number(metrics.distanceKm.toFixed(2)),
+          durationMin: metrics.durationMin,
+          finalPrice
+        };
+
+        document.getElementById('quote-summary').textContent = `${state.modality} • ${metrics.distanceKm.toFixed(1)} km • ~${metrics.durationMin} min`;
+        document.getElementById('quote-price').textContent = finalPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        document.getElementById('quote-details').textContent = stopText ? `Inclui parada em: ${stopText}` : 'Trajeto direto';
+
+        status.classList.add('hidden');
+        quoteBox.classList.remove('hidden');
+      } catch (err) {
+        status.textContent = err.message || 'Erro ao calcular cotação.';
+      }
+    });
+
+    const STORAGE_KEY = 'francar_rides_local_cache_v1';
+
+    function loadLocalRides() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveLocalRides(rides) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(rides.slice(0, 100)));
+      } catch (_) {}
+    }
+
+    function upsertLocalRide(rideObj) {
+      const list = loadLocalRides();
+      const idx = list.findIndex(r => String(r.id) === String(rideObj.id));
+      if (idx >= 0) {
+        list[idx] = { ...list[idx], ...rideObj };
+      } else {
+        list.unshift(rideObj);
+      }
+      saveLocalRides(list);
+    }
+
+    function renderPassengerArrivalNotice() {
+      const banner = document.getElementById('passenger-arrived-banner');
+      if (!banner) return;
+      const latest = loadLocalRides()[0];
+      if (!latest) {
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.classList.remove('rejected');
+      if (latest.status === 'recusada') {
+        banner.textContent = 'No momento não posso atender.';
+        banner.classList.add('rejected');
+        banner.classList.remove('hidden');
+      } else if (latest.arrived_notified) {
+        banner.textContent = `O motorista Carlos Eduardo chegou ao local de embarque (${latest.origin}).`;
+        banner.classList.remove('hidden');
+      } else if (latest.status === 'aceita') {
+        banner.textContent = `O motorista Carlos Eduardo aceitou sua corrida e está a caminho (${latest.origin}).`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+    renderPassengerArrivalNotice();
+    renderCashBox();
+
+    backHomeBtn.addEventListener('click', () => {
+      renderPassengerArrivalNotice();
+    });
+
+    // Envio formatado para WhatsApp do motorista + gravação garantida no banco de dados
+    document.getElementById('send-whatsapp-btn').addEventListener('click', async () => {
+      const q = state.lastQuote;
+      if (!q) return;
+
+      const sendBtn = document.getElementById('send-whatsapp-btn');
+      const prevBtnText = sendBtn.textContent;
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Registrando solicitação...';
+
+      const payload = {
+        passenger_name: q.passengerName,
+        passenger_phone: q.passengerPhone,
+        recipient_name: q.recipientName || null,
+        modality: q.modality,
+        trip_type: q.modality === 'Viagens' ? q.tripType : null,
+        origin: q.originText,
+        destination: q.destText,
+        additional_stop: q.stopText || null,
+        scheduled_for: q.scheduledFor || null,
+        distance_km: q.distanceKm,
+        duration_min: q.durationMin,
+        estimated_price: q.finalPrice,
+        notes: q.notesText || null
+      };
+
+      let savedRide = null;
+      try {
+        const res = await fetch('/.netlify/functions/rides', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        });
+        const data = await res.json();
+        if (data && data.ok && data.ride && data.ride.id) {
+          savedRide = data.ride;
+        }
+      } catch (_) {}
+
+      upsertLocalRide({
+        id: savedRide ? String(savedRide.id) : ('local-' + Date.now()),
+        created_at: (savedRide && savedRide.created_at) || new Date().toISOString(),
+        ...payload,
+        status: 'pendente'
+      });
+
+      sendBtn.disabled = false;
+      sendBtn.textContent = prevBtnText;
+
+      const priceFormatted = q.finalPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      const mapsLink = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q.originText)}`;
+
+      const lines = [
+        'Olá! Quero solicitar um transporte pela FRANCAR TRANSPORTES.',
+        '',
+        `Solicitante: ${q.passengerName}`,
+        `Telefone: ${q.passengerPhone}`,
+        'Motorista: Carlos Eduardo',
+        `Modalidade: ${q.modality}`
+      ];
+
+      if (q.modality === 'Encomendas' && q.recipientName) {
+        lines.push(`*Quem vai receber: ${q.recipientName}*`);
+      }
+      if (q.modality === 'Agendar' && q.scheduledFor) {
+        lines.push(`*Agendado para: ${q.scheduledFor.replace('T', ' ')}*`);
+      }
+
+      lines.push(`*Origem:* *${q.originText}*`);
+      if (q.stopText) {
+        lines.push(`*Parada adicional: ${q.stopText}*`);
+      }
+      lines.push(`*Destino:* *${q.destText}*`);
+
+      if (q.modality === 'Viagens') {
+        const tripLabel = q.tripType === 'ida_volta'
+          ? 'ida e volta'
+          : 'somente ida, com retorno vazio incluído';
+        lines.push(`*Modalidade da viagem: ${tripLabel}*`);
+      }
+
+      if (q.notesText) {
+        lines.push(`*Observações: ${q.notesText}*`);
+      }
+
+      lines.push(`Valor final da cotação: ${priceFormatted}`);
+      lines.push(`Rota até o passageiro (abra no Google Maps usando sua localização atual): ${mapsLink}`);
+      lines.push('');
+      lines.push('*Aguardo confirmação de disponibilidade.*');
+
+      const message = lines.join('\n');
+      window.open(`https://wa.me/${DRIVER_WHATSAPP}?text=${encodeURIComponent(message)}`, '_blank');
+    });
+
+    // Login do Motorista (credenciais cadastradas no servidor, campos sem autopreenchimento)
+    const driverCpfEl = document.getElementById('driver-cpf');
+    const driverPassEl = document.getElementById('driver-password');
+    const driverLoginBtn = document.getElementById('driver-login-btn');
+    const driverLoginMsg = document.getElementById('driver-login-msg');
+    const driverLoginBox = document.getElementById('driver-login-box');
+    const driverPanelBox = document.getElementById('driver-panel-box');
+    const driverLogoutBtn = document.getElementById('driver-logout-btn');
+
+    let cachedRemoteRides = [];
+    let hasRemoteSync = false;
+
+    function getMergedRides(remoteRides) {
+      if (Array.isArray(remoteRides)) {
+        cachedRemoteRides = remoteRides;
+      }
+      const map = new Map();
+      cachedRemoteRides.forEach(r => map.set(String(r.id), { ...r }));
+      loadLocalRides().forEach(lr => {
+        const idStr = String(lr.id);
+        if (hasRemoteSync && idStr.startsWith('local-')) return;
+        const prev = map.get(idStr);
+        map.set(idStr, prev ? { ...prev, ...lr } : { ...lr });
+      });
+      return Array.from(map.values()).sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+    }
+
+    function openPassengerWhatsApp(phone, text) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      const target = digits ? (digits.startsWith('55') ? digits : `55${digits}`) : '';
+      const url = target
+        ? `https://wa.me/${target}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    }
+
+    window.handleAceitar = function(rideId) {
+      const ride = getMergedRides().find(r => String(r.id) === String(rideId));
+      if (!ride) return;
+
+      upsertLocalRide({
+        ...ride,
+        status: 'aceita'
+      });
+
+      if (state.driverToken && !String(rideId).startsWith('local-')) {
+        fetch('/.netlify/functions/rides', {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${state.driverToken}`
+          },
+          body: JSON.stringify({ id: Number(rideId), status: 'aceita' })
+        }).catch(() => {});
+      }
+
+      renderPassengerArrivalNotice();
+      openPassengerWhatsApp(
+        ride.passenger_phone,
+        `Olá ${ride.passenger_name}! Aqui é o Carlos Eduardo (FRANCAR TRANSPORTES). Aceitei a sua corrida e já estou a caminho!`
+      );
+      renderRidesList();
+    };
+
+    window.handleRecusar = function(rideId) {
+      const ride = getMergedRides().find(r => String(r.id) === String(rideId));
+      if (!ride) return;
+
+      removeRideFromLocal(ride.id);
+
+      if (state.driverToken && !String(rideId).startsWith('local-')) {
+        fetch('/.netlify/functions/rides', {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${state.driverToken}`
+          },
+          body: JSON.stringify({ id: Number(rideId), status: 'recusada' })
+        }).catch(() => {});
+      }
+
+      renderPassengerArrivalNotice();
+      openPassengerWhatsApp(
+        ride.passenger_phone,
+        `Olá ${ride.passenger_name}! No momento não posso atender.`
+      );
+      renderRidesList();
+    };
+
+    window.handleCheguei = function(rideId) {
+      const ride = getMergedRides().find(r => String(r.id) === String(rideId));
+      if (!ride) return;
+      const arrivedAt = ride.arrived_at || Date.now();
+      upsertLocalRide({
+        ...ride,
+        arrived_notified: true,
+        arrived_at: arrivedAt,
+        status: ride.status === 'pendente' ? 'aguardando' : ride.status
+      });
+      renderPassengerArrivalNotice();
+      openPassengerWhatsApp(
+        ride.passenger_phone,
+        `Olá ${ride.passenger_name}! Aqui é o Carlos Eduardo (FRANCAR TRANSPORTES). Já cheguei ao local de embarque. Você tem 2 minutos de tolerância a partir deste aviso.`
+      );
+      renderRidesList();
+    };
+
+    const WAIT_TOLERANCE_SEC = 120; // 2 minutos de tolerância após apertar Cheguei
+    const WAIT_RATE_PER_MIN = 0.25;
+
+    function computeWaitingCharge(ride, nowMs = Date.now()) {
+      if (!ride || !ride.arrived_at) {
+        return { billableSec: 0, billableMin: 0, waitFee: 0 };
+      }
+      const endMs = ride.started_at ? Number(ride.started_at) : nowMs;
+      const elapsedSec = Math.max(0, Math.floor((endMs - Number(ride.arrived_at)) / 1000));
+      const billableSec = Math.max(0, elapsedSec - WAIT_TOLERANCE_SEC);
+      const billableMin = Math.floor(billableSec / 60);
+      const waitFee = Number((billableMin * WAIT_RATE_PER_MIN).toFixed(2));
+      return { billableSec, billableMin, waitFee };
+    }
+
+    window.handleIniciar = function(rideId) {
+      const ride = getMergedRides().find(r => String(r.id) === String(rideId));
+      if (!ride) return;
+      const startedAt = ride.started_at || Date.now();
+      const lockedRide = {
+        ...ride,
+        status: 'em_andamento',
+        started_at: startedAt
+      };
+      const waitCalc = computeWaitingCharge(lockedRide, startedAt);
+      upsertLocalRide({
+        ...lockedRide,
+        waiting_billable_min: waitCalc.billableMin,
+        waiting_fee: waitCalc.waitFee
+      });
+      renderRidesList();
+    };
+
+    window.handleParada = function(rideId) {
+      const ride = getMergedRides().find(r => String(r.id) === String(rideId));
+      if (!ride) return;
+      const nextStopAdj = Number((Number(ride.extra_stop_adjustment || 0) + 1.50).toFixed(2));
+      upsertLocalRide({
+        ...ride,
+        extra_stop_adjustment: nextStopAdj
+      });
+      renderRidesList();
+    };
+
+    window.handleFinalizarCorrida = function(rideId) {
+      const ride = getMergedRides().find(r => String(r.id) === String(rideId));
+      if (!ride) return;
+
+      const basePrice = Number(ride.estimated_price || 0);
+      const stopAdj = Number(ride.extra_stop_adjustment || 0);
+      const waitInfo = ride.started_at
+        ? {
+            billableMin: Number(ride.waiting_billable_min || 0),
+            waitFee: Number(ride.waiting_fee || 0)
+          }
+        : computeWaitingCharge(ride, Date.now());
+
+      const waitAdj = Number(waitInfo.waitFee || 0);
+      const totalAdjustments = Number((stopAdj + waitAdj).toFixed(2));
+      const finalTotal = Number((basePrice + stopAdj + waitAdj).toFixed(2));
+
+      const notes = [];
+      if (stopAdj > 0) {
+        notes.push(`Parada adicional: +${stopAdj.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`);
+      }
+      if (waitAdj > 0) {
+        notes.push(`Espera após 2 min (${waitInfo.billableMin} min): +${waitAdj.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}`);
+      }
+
+      const adjustmentMsg = totalAdjustments > 0
+        ? ` Houve reajuste de +${totalAdjustments.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} no valor (${notes.join(', ')}).`
+        : ' Não houve reajuste no valor da cotação.';
+
+      removeRideFromLocal(ride.id);
+
+      if (state.driverToken && !String(rideId).startsWith('local-')) {
+        fetch('/.netlify/functions/rides', {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${state.driverToken}`
+          },
+          body: JSON.stringify({ id: Number(rideId), status: 'finalizada' })
+        }).catch(() => {});
+      }
+
+      openPassengerWhatsApp(
+        ride.passenger_phone,
+        `Olá ${ride.passenger_name}! Sua corrida pela FRANCAR TRANSPORTES foi finalizada.${adjustmentMsg} Valor total: ${finalTotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}.`
+      );
+      renderRidesList();
+    };
+
+    const CASH_KEY = 'francar_driver_cash_v1';
+
+    function loadCashSummary() {
+      try {
+        const raw = localStorage.getItem(CASH_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && typeof parsed.total === 'number') {
+          return {
+            total: Number(parsed.total.toFixed(2)),
+            count: Number(parsed.count || 0),
+            paidIds: Array.isArray(parsed.paidIds) ? parsed.paidIds : []
+          };
+        }
+      } catch (_) {}
+      return { total: 0, count: 0, paidIds: [] };
+    }
+
+    function saveCashSummary(summary) {
+      try {
+        localStorage.setItem(CASH_KEY, JSON.stringify(summary));
+      } catch (_) {}
+    }
+
+    function renderCashBox() {
+      const totalEl = document.getElementById('cash-total-value');
+      const countEl = document.getElementById('cash-paid-count');
+      if (!totalEl || !countEl) return;
+      const s = loadCashSummary();
+      totalEl.textContent = Number(s.total || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      countEl.textContent = `${s.count} ${s.count === 1 ? 'concluída e paga' : 'concluídas e pagas'}`;
+    }
+
+    function removeRideFromLocal(rideId) {
+      const filtered = loadLocalRides().filter(r => String(r.id) !== String(rideId));
+      saveLocalRides(filtered);
+      cachedRemoteRides = cachedRemoteRides.filter(r => String(r.id) !== String(rideId));
+    }
+
+    window.handlePago = function(rideId) {
+      const ride = getMergedRides().find(r => String(r.id) === String(rideId));
+      if (!ride) return;
+
+      const finalAmount = ride.finished_summary && typeof ride.finished_summary.finalTotal === 'number'
+        ? Number(ride.finished_summary.finalTotal)
+        : Number(ride.estimated_price || 0);
+
+      const cash = loadCashSummary();
+      if (!cash.paidIds.includes(String(ride.id))) {
+        cash.total = Number((Number(cash.total || 0) + finalAmount).toFixed(2));
+        cash.count = Number(cash.count || 0) + 1;
+        cash.paidIds.push(String(ride.id));
+        saveCashSummary(cash);
+      }
+
+      removeRideFromLocal(ride.id);
+
+      if (state.driverToken && !String(rideId).startsWith('local-')) {
+        fetch('/.netlify/functions/rides', {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${state.driverToken}`
+          },
+          body: JSON.stringify({ id: Number(rideId), status: 'pago' })
+        }).catch(() => {});
+      }
+
+      openPassengerWhatsApp(
+        ride.passenger_phone,
+        `Olá ${ride.passenger_name}! Pagamento confirmado. Muito obrigado pela preferência e confiança na FRANCAR TRANSPORTES. Estou sempre à disposição!`
+      );
+
+      renderCashBox();
+      renderRidesList();
+    };
+
+    function renderRidesList(remoteRides) {
+      renderCashBox();
+      const listEl = document.getElementById('rides-list');
+      const rides = getMergedRides(remoteRides).filter(r => !['pago', 'finalizada', 'recusada'].includes(String(r.status || '').toLowerCase()));
+      if (!rides.length) {
+        listEl.innerHTML = '<p style="color:var(--muted);">Nenhuma corrida registrada ainda.</p>';
+        return;
+      }
+      listEl.innerHTML = rides.map(r => {
+        const hasStop = Boolean(r.additional_stop && String(r.additional_stop).trim());
+        const isDone = r.status === 'pago' || r.status === 'concluida';
+        const receipt = r.finished_summary;
+        return `
+          <div class="ride-item">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${r.passenger_name} (${r.modality})</strong>
+              <span class="badge ${isDone ? 'done' : ''}">${r.status}</span>
+            </div>
+            <div><strong>Origem:</strong> ${r.origin}</div>
+            ${hasStop ? `<div><strong>Parada:</strong> ${r.additional_stop}</div>` : ''}
+            <div><strong>Destino:</strong> ${r.destination}</div>
+            ${r.recipient_name ? `<div><strong>Recebedor:</strong> ${r.recipient_name}</div>` : ''}
+            <div><strong>Valor:</strong> R$ ${Number(r.estimated_price).toFixed(2)} • ${r.distance_km} km</div>
+            ${receipt ? `
+              <div class="final-receipt-box">
+                <div><strong>Total Final:</strong> ${Number(receipt.finalTotal).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</div>
+                <div style="font-size:0.8rem; color:var(--muted);">${receipt.details}</div>
+              </div>
+            ` : ''}
+            <div class="ride-actions-bottom">
+              ${r.status === 'pendente' ? `
+                <button type="button" class="btn-sm green" onclick="handleAceitar('${r.id}')">Aceitar</button>
+                <button type="button" class="btn-sm red" onclick="handleRecusar('${r.id}')">Recusar</button>
+              ` : r.status === 'recusada' ? '' : `
+                <button type="button" class="btn-sm green" onclick="handleCheguei('${r.id}')">Cheguei</button>
+                <button type="button" class="btn-sm navy" onclick="handleIniciar('${r.id}')">Iniciar</button>
+                ${hasStop ? `<button type="button" class="btn-sm" onclick="handleParada('${r.id}')">Parada</button>` : ''}
+                <button type="button" class="btn-sm gold" onclick="handleFinalizarCorrida('${r.id}')">Finalizar corrida</button>
+                <button type="button" class="btn-sm" onclick="handlePago('${r.id}')">Pago</button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    let driverPollTimer = null;
+
+    async function loadDriverRides(silent = false) {
+      const listEl = document.getElementById('rides-list');
+      const syncText = document.getElementById('sync-status-text');
+      if (!silent) {
+        listEl.textContent = 'Carregando corridas...';
+      }
+      try {
+        const res = await fetch('/.netlify/functions/rides', {
+          headers: { Authorization: `Bearer ${state.driverToken}` }
+        });
+        const data = await res.json();
+        if (data && data.offlineMode) {
+          hasRemoteSync = false;
+          if (syncText) syncText.textContent = 'Sem banco remoto (DATABASE_URL não definido)';
+          renderRidesList([]);
+          const warn = document.createElement('p');
+          warn.style.cssText = 'color:#b45309;background:#fef3c7;padding:8px 10px;border-radius:8px;font-size:0.82rem;margin-bottom:8px;';
+          warn.textContent = 'Aviso: DATABASE_URL não configurado neste site do Netlify. Corridas de outro celular não chegarão até configurar o banco.';
+          listEl.prepend(warn);
+          return;
+        }
+        if (!res.ok || !data.ok || !Array.isArray(data.rides)) {
+          if (syncText) syncText.textContent = `Falha na sincronização (HTTP ${res.status})`;
+          renderRidesList([]);
+          return;
+        }
+        hasRemoteSync = true;
+        if (syncText) {
+          const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          syncText.textContent = `Banco online • Atualizado às ${hora}`;
+        }
+        renderRidesList(data.rides);
+      } catch (_) {
+        if (syncText) syncText.textContent = 'Sem conexão com o servidor';
+        if (!silent) renderRidesList([]);
+      }
+    }
+
+    function startDriverPolling() {
+      stopDriverPolling();
+      driverPollTimer = setInterval(() => {
+        if (state.driverToken && !driverPanelBox.classList.contains('hidden')) {
+          loadDriverRides(true);
+        }
+      }, 6000);
+    }
+
+    function stopDriverPolling() {
+      if (driverPollTimer) {
+        clearInterval(driverPollTimer);
+        driverPollTimer = null;
+      }
+    }
+
+    driverLoginBtn.addEventListener('click', async () => {
+      driverLoginMsg.classList.add('hidden');
+      try {
+        const res = await fetch('/.netlify/functions/admin-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            cpf: driverCpfEl.value,
+            password: driverPassEl.value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          driverLoginMsg.textContent = data.message || 'CPF ou senha incorretos.';
+          driverLoginMsg.classList.remove('hidden');
+          return;
+        }
+        state.driverToken = data.token;
+        driverLoginBox.classList.add('hidden');
+        driverPanelBox.classList.remove('hidden');
+        loadDriverRides();
+        startDriverPolling();
+      } catch (_) {
+        driverLoginMsg.textContent = 'Erro de conexão ao autenticar.';
+        driverLoginMsg.classList.remove('hidden');
+      }
+    });
+
+    const driverRefreshBtn = document.getElementById('driver-refresh-btn');
+    if (driverRefreshBtn) {
+      driverRefreshBtn.addEventListener('click', () => {
+        if (state.driverToken) loadDriverRides(false);
+      });
+    }
+
+    driverLogoutBtn.addEventListener('click', () => {
+      stopDriverPolling();
+      state.driverToken = null;
+      driverCpfEl.value = '';
+      driverPassEl.value = '';
+      driverPanelBox.classList.add('hidden');
+      driverLoginBox.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
